@@ -98,4 +98,14 @@ body{
     box-shadow: 0 0 10px yellow, 0 0 20px yellow, 0 0 30px yellow; /* Efecto de resplandor amarillo */
   }
   
+  .custom-image img {
+    width: 330px;
+    border-radius: 10%;
+    box-shadow: 0 0 30px hotpink;
+    transition: 0.3s;
+}
+
+.custom-image img:hover {
+    transform: scale(1.1);
+}
   
