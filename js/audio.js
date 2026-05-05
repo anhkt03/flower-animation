@@ -1,11 +1,29 @@
-let myAudio = new Audio("https://cdn.pixabay.com/audio/2024/02/14/audio_b9bc3934cc.mp3"); // Create an Audio object with the file 'Ceylon.mp3'
+let myAudio = new Audio("./js/haru.mp3");
 
-window.onload = function() {
-    setInterval(GameLoop, 1000 / 10); // Start the game loop when the window is loaded
-};
+window.onload = function () {
+    myAudio.loop = true;
 
-function GameLoop() {
-    if (myAudio.paused) { // Check if the audio is paused
-        myAudio.play(); // If paused, play the audio
+    // Khôi phục thời gian nhạc từ trang trước
+    const savedTime = sessionStorage.getItem("audioTime");
+    if (savedTime) {
+        myAudio.currentTime = parseFloat(savedTime);
     }
-}
+
+    // Lưu thời gian nhạc mỗi 500ms
+    setInterval(() => {
+        sessionStorage.setItem("audioTime", myAudio.currentTime);
+    }, 500);
+
+    // Thử play ngay
+    const tryPlay = () => {
+        myAudio.play().catch(() => {});
+    };
+
+    tryPlay();
+
+    // Nếu bị block autoplay, chờ user click bất kỳ đâu
+    document.addEventListener("click", function handler() {
+        myAudio.play().catch(() => {});
+        document.removeEventListener("click", handler);
+    });
+};
